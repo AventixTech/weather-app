@@ -1,10 +1,36 @@
-body { font-family: Arial, Helvetica, sans-serif; padding: 1rem; background: #f6f8fa; }
-.container { max-width: 720px; margin: 0 auto; background: #fff; padding: 1.25rem; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.06);} 
-h1 { margin-top: 0 }
-.search { display:flex; gap:0.5rem; margin-bottom:1rem }
-.search input { flex:1; padding:0.5rem }
-.search button { padding:0.5rem 1rem }
+.body { font-family: Arial, Helvetica, sans-serif; padding: 1rem; background: #f6f8fa; }
+.container { max-width: 960px; margin: 0 auto; background: #fff; padding: 1.25rem; border-radius: 10px; box-shadow: 0 6px 24px rgba(12,24,48,0.08);} 
+h1 { margin-top: 0; font-size:1.6rem }
+.top { display:flex; justify-content:space-between; align-items:center }
+.controls { display:flex; gap:0.5rem }
+.btn { background:#0366d6; color:#fff; border:none; padding:0.5rem 0.75rem; border-radius:6px; cursor:pointer }
+.btn.small { padding:0.25rem 0.5rem; font-size:0.9rem }
+.search { display:flex; gap:0.5rem; margin:0.75rem 0 }
+.search input { flex:1; padding:0.6rem; border-radius:6px; border:1px solid #e1e4ea }
+.search button { padding:0.6rem 1rem; border-radius:6px; border:none; background:#0b7285; color:#fff }
+.suggestions { border:1px solid #e1e4ea; border-radius:6px; overflow:hidden; max-width:100% }
+.suggestion { padding:0.5rem; cursor:pointer }
+.suggestion:hover { background:#f1f5f9 }
 .error { color: #a00 }
-.forecast { border-top:1px solid #eee }
-.row { display:grid; grid-template-columns: 1fr 90px 90px 1fr; gap:0.5rem; padding:0.5rem 0; align-items:center }
-.row.header { font-weight:600; background:#fafafa }
+
+.forecast-cards { margin-top:1rem }
+.cards { display:flex; gap:0.75rem; overflow-x:auto; padding-bottom:0.5rem }
+.card { min-width:120px; background:linear-gradient(180deg,#fff,#f7fbff); border-radius:8px; padding:0.75rem; box-shadow:0 2px 8px rgba(12,24,48,0.04); cursor:pointer; border:1px solid transparent }
+.card.active { border-color:#0366d6; transform:translateY(-4px) }
+.card-date { font-size:0.85rem; color:#334155 }
+.card-temps { margin-top:0.5rem; font-weight:600 }
+.card-temps .min { color:#6b7280; margin-left:0.5rem; font-weight:400 }
+.card-desc { font-size:0.8rem; color:#475569; margin-top:0.4rem }
+
+.hourly-chart { margin-top:1rem; padding-top:0.5rem; border-top:1px solid #eef2f7 }
+.hourly { display:flex; gap:1rem; align-items:center }
+.spark { width:240px; height:80px; background:linear-gradient(180deg, rgba(3,102,214,0.03), transparent); border-radius:6px }
+.hourly-list { display:flex; gap:0.75rem; overflow:auto }
+.hourly-item { min-width:56px; text-align:center }
+.hourly-item .hour { font-size:0.75rem; color:#64748b }
+.hourly-item .temp { font-weight:600 }
+
+@media (max-width:600px) {
+	.cards { gap:0.5rem }
+	.card { min-width:110px }
+}
